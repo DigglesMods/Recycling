@@ -1,0 +1,46 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
+
+## [next]
+### Changes
+- Extended README with more explanations for new players. (thanks to dmytro-akhonin)
+
+## [v0.4] - 2021-01-11
+### Changes
+- support for Russian language
+- support for Czech language
+
+### Compatibility
+- only compatible with DigglesModManager 1.2.1 or later
+- if BetterStorage is used, it is only compatible with version 1.3 or later
+
+## [v0.3] - 2020-08-21
+### Changes
+- reduced default value for recycling chance from 75% to 60%
+- in exchange the experience in areas wood, stone and metal increases the recycling chance
+- Example: 20 Wood experience: recycling chance for mushroom trunk is 80% (60 + 20)
+- Tents and other non production buildings can now be recycled
+- some spelling errors in DigglesModManager
+
+## [v0.2] - 2020-05-19
+### Changes
+- Dwarfs put down items to recycle them
+- Particles are rendered during recycling
+- Dwarfs use metal working hat for recycling
+- A new recycling icon is shown above the dwarf
+- Stored items in storage are supported
+- Hats are not recycable (Tombstone)
+- internal rework of event handling (own events for recycling)
+- internal changes to support BetterStorage mod v1.3 and higher
+
+## [v0.1] - 2020-05-15
+### Changes
+- Recycle items and buildings
+- Alt-Click on a recyclable item in the world or in inventory to recycle it
+- Alt-Click on a recyclable building in inventory to recycle it
+- Each material that was used for crafting is restored with a chance of 75% (configurable)
+- Iron, gold and crystal are transformed into the corresponding ores (configurable)
+- Coal and hamsters cannot be restored
+- Exceptions: Hamster Wheel and Riding Hamster - Here hamsters are 100% restored
