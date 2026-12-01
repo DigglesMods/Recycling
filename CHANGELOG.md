@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Fixes
 - Recipes that produce several items (`tttnumber2produce` in the techtree, e.g. changed by other mods) no longer duplicate materials: each item gives back its share of the materials (chance divided by the number of produced items, also for always returned materials like the hamster) (#8)
 - Items and buildings containing crystal could not be recycled with "Ingot to ore" (typo in the crystal ore class)
-- The wheelbarrow (Schubkarren) can be recycled (the recycling method was never added)
+- The barrow (Schubkarren, only available with the Barrow mod) can be recycled independent of the mod order (before it only worked when Barrow was applied before Recycling)
 
 ## [v0.4] - 2021-01-11
 ### Changes
