@@ -25,11 +25,24 @@ $end
 
 
 $start
-$before
-	class_defaultanim schubkarren.standard
+$after
+def_class Schubkarren food transport 1 {} {
 
-	obj_init {
 $put
+
+	method recycle {user} {
+		tasklist_add $user "recycle [get_ref this]"
+	}
+
+$end
+
+
+$start
+$after
+def_class Schubkarren wood transport 1 {} {
+
+$put
+
 	method recycle {user} {
 		tasklist_add $user "recycle [get_ref this]"
 	}
