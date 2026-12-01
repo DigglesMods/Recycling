@@ -24,21 +24,17 @@ $put
 $end
 
 
-$if:mod:Barrow
-
 $start
-$after
-def_class Schubkarren wood transport 1 {} {
+$before
+	class_defaultanim schubkarren.standard
 
+	obj_init {
 $put
-
 	method recycle {user} {
 		tasklist_add $user "recycle [get_ref this]"
 	}
 
 $end
-
-$ifend
 
 
 $start
