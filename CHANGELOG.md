@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Items and buildings containing crystal could not be recycled with "Ingot to ore" (typo in the crystal ore class)
 - The barrow (Schubkarren, only available with the Barrow mod) can be recycled independent of the mod order (before it only worked when Barrow was applied before Recycling)
 
+### Compatibility
+- The Barrow mod is declared as optional dependency in the config file: the DigglesModManager (since version 1.4) applies it before this mod when both are active. Older versions of the DigglesModManager ignore it, there Barrow has to be placed before Recycling for recycling the barrow.
+
 ## [v0.4] - 2021-01-11
 ### Changes
 - support for Russian language

@@ -16,6 +16,10 @@
 		"wiki" : "https://github.com/DigglesMods/Recycling/wiki"
 	},
 	
+	"dependencies" : [
+		{ "id" : "Barrow", "required" : false }
+	],
+	
 	"settings" : [
 		{
 			"id": "CHANCE",
