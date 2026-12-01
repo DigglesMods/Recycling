@@ -12,6 +12,21 @@ proc get_materials {item_ref} {
 	return [subst \$tttmaterial_$objclass]
 }
 
+//get the number of items one crafting of the given item produces (tttnumber2produce in the techtree)
+//returns 1 when the recipe does not define it
+proc get_number2produce {item_ref} {
+	set objclass [get_objclass $item_ref]
+	set tttsection_tocall $objclass
+	call scripts/misc/techtreetunes.tcl
+	if {[info exists tttnumber2produce_$objclass]} {
+		set number [subst \$tttnumber2produce_$objclass]
+		if {$number > 1} {
+			return $number
+		}
+	}
+	return 1
+}
+
 //dwarf recycles the given item if a crafting recipe is defined in techtree
 //should be called by the recycle method of an item (which should be called by the use method of this item!)
 proc recycle {item_ref {stored_dummy -2}} {
@@ -99,6 +114,8 @@ proc recycle_intern {item_ref} {
 
 	//get materials
 	set materials [get_materials $item_ref]
+	//one crafting can produce several items: each item only gives back its share of the materials
+	set number2produce [get_number2produce $item_ref]
 	
 	//items which are influenced by experience
 	set wood_items {Pilzstamm Pilzhut}
@@ -136,11 +153,22 @@ proc recycle_intern {item_ref} {
 		//drop materials
 		foreach item_class $materials {
 			//calculate chance
+			set whitelisted [expr {[lsearch $whitelist $item_class] > -1}]
 			set chance $print:CHANCE
 			//replacement comment for optional exp influence
-			
-			//get a material when whitelisted or (when not blacklisted with a chance) 
-			if {[lsearch $whitelist $item_class] > -1 || ([lsearch $blacklist $item_class] == -1 && [random 100] < $chance)} {
+			if {$whitelisted} {
+				set chance 100
+			}
+			//share of one item when the recipe produces several items
+			if {$number2produce > 1} {
+				if {$chance > 100} {
+					set chance 100
+				}
+				set chance [expr {double($chance) / $number2produce}]
+			}
+
+			//get a material when whitelisted or not blacklisted (with a chance)
+			if {($whitelisted || [lsearch $blacklist $item_class] == -1) && [random 100] < $chance} {
 				set replace_class $item_class
 				//replace item class when defined
 				foreach replacement $replacements {
@@ -178,7 +206,7 @@ $with
 	set replacements {
 		{Eisen Eisenerz}
 		{Gold Golderz}
-		{Kristall Krisallerz}
+		{Kristall Kristallerz}
 	}
 $end
 

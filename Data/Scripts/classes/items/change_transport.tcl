@@ -26,7 +26,7 @@ $end
 
 $start
 $after
-def_class Schubkarren wood transport 1 {} {
+def_class Schubkarren food transport 1 {} {
 
 $put
 

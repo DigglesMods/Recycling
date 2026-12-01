@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Changes
 - Extended README with more explanations for new players. (thanks to dmytro-akhonin)
 
+### Fixes
+- Recipes that produce several items (`tttnumber2produce` in the techtree, e.g. changed by other mods) no longer duplicate materials: each item gives back its share of the materials (chance divided by the number of produced items, also for always returned materials like the hamster) (#8)
+- Items and buildings containing crystal could not be recycled with "Ingot to ore" (typo in the crystal ore class)
+- The wheelbarrow (Schubkarren) can be recycled (the recycling method was never added)
+
 ## [v0.4] - 2021-01-11
 ### Changes
 - support for Russian language
