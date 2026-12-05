@@ -3,6 +3,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Compatibility
+- Needs DigglesModManager 1.2.1 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it.
+- BetterStorage older than v1.3 is declared as not fully compatible (panniers cannot be recycled), DigglesModManager 1.5 or later warns about it.
+
 ## [v0.5] - 2026-12-04
 ### Changes
 - Extended README with more explanations for new players. (thanks to dmytro-akhonin)
