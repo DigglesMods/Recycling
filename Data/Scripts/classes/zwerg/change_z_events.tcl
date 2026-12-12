@@ -1,29 +1,18 @@
 $start
-$before
-
-	def_event evt_task_useitem
-$put
-
-	def_event evt_task_recycle
-	def_event evt_task_recyclebuilding
-
-$end
-
-
-$start
-$before
-
+$replace
 	handle_event evt_task_useitem {
-	
-$put
-
-	handle_event evt_task_recycle {
-		evt_task_recycle_proc
+		evt_task_useitem_proc
 	}
-	handle_event evt_task_recyclebuilding {
-		evt_task_recyclebuilding_proc
+$with
+	// Recycling: the Alt-click sends evt_task_useitem with -text1 recycle or recyclebuilding.
+	// No own events: the game has room for only 128 event names and the vanilla scripts already use 125.
+	handle_event evt_task_useitem {
+		switch -- [event_get this -text1] {
+			recycle {evt_task_recycle_proc}
+			recyclebuilding {evt_task_recyclebuilding_proc}
+			default {evt_task_useitem_proc}
+		}
 	}
-
 $end
 
 $start
