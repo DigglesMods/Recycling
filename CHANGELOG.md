@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changes
+- the Recycling command no longer defines own events, it sends the existing "use item" event with a marker. The game has room for only 128 event names and the vanilla scripts already use 125, so mods that add events can break each other (see DigglesMods/BugFix#52). This frees two of them for other mods.
 ### Compatibility
 - Needs DigglesModManager 1.2.1 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it.
 - BetterStorage older than v1.3 is declared as not fully compatible (panniers cannot be recycled), DigglesModManager 1.5 or later warns about it.
