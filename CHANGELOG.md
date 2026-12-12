@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [v0.6] - 2026-12-12
 ### Changes
 - the Recycling command no longer defines own events, it sends the existing "use item" event with a marker. The game has room for only 128 event names and the vanilla scripts already use 125, so mods that add events can break each other (see DigglesMods/BugFix#52). This frees two of them for other mods.
 ### Compatibility
